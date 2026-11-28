@@ -48,6 +48,31 @@ function txRow(t) {
   </tr>`;
 }
 
+function goalsBand() {
+  const goals = state.goals;
+  const saved = goals.reduce((s, g) => s + g.saved, 0);
+  const target = goals.reduce((s, g) => s + g.target, 0);
+  const pct = Math.round((saved / target) * 100);
+  const minis = goals
+    .map((g) => {
+      const p = Math.round((g.saved / g.target) * 100);
+      return `<div class="goal-mini">
+        <b class="goal-mini-name">${escape(g.name)}</b>
+        <span class="goal-mini-amounts">${money(g.saved)} of ${money(g.target)} &middot; ${p}%</span>
+        ${progressBar(g.saved / g.target, 'ok')}
+        <button type="button" data-goal="${g.id}" data-add="25">Add $25</button>
+      </div>`;
+    })
+    .join('');
+  return `<section class="card goals-band">
+    <div class="budget-head">
+      <h2>Savings goals</h2>
+      <strong>${money(saved)} <span class="muted">of ${money(target)} &middot; ${pct}%</span> <a class="goals-link" href="#/goals">See all goals &rarr;</a></strong>
+    </div>
+    <div class="goals-strip">${minis}</div>
+  </section>`;
+}
+
 export function dashboardView() {
   const income = incomeTotal();
   const spent = spentTotal();
@@ -76,6 +101,8 @@ export function dashboardView() {
     ${statCard('Balance', money(left), `${Math.round(savingsRate())}% savings rate`, 'good')}
     ${statCard('Budget used', `${Math.round((spent / budget) * 100)}%`, `${money(budget)} planned for Nov`, '')}
   </section>
+
+  ${goalsBand()}
 
   <section class="grid-2">
     <div class="card">

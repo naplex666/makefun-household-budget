@@ -75,7 +75,7 @@ nav a:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
 nav a.active { background: #fff; color: var(--green); }
 
 /* --- headings & text --- */
-h1 { font-size: 30px; line-height: 1.2; margin: 28px 0 8px; }
+h1 { font-size: 30px; line-height: 1.2; margin: 22px 0 8px; }
 h2 { font-size: 20px; margin: 0 0 6px; }
 h3 { font-size: 17px; margin: 0; }
 .lede { font-size: 17px; color: var(--muted); max-width: 720px; margin: 0 0 20px; }
@@ -105,7 +105,7 @@ h3 { font-size: 17px; margin: 0; }
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 14px;
-  margin: 22px 0;
+  margin: 18px 0;
 }
 .stat {
   background: var(--card);
@@ -114,7 +114,7 @@ h3 { font-size: 17px; margin: 0; }
   padding: 16px 18px;
 }
 .stat-label { display: block; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); }
-.stat-value { display: block; font-size: 26px; margin: 4px 0 2px; }
+.stat-value { display: block; font-size: 30px; margin: 4px 0 2px; }
 .stat-note { font-size: 13px; color: var(--muted); }
 .stat.good .stat-value { color: var(--green); }
 
@@ -147,7 +147,7 @@ h3 { font-size: 17px; margin: 0; }
   align-items: center;
   padding: 5px 0;
   border-bottom: 1px solid #f0ece3;
-  font-size: 14px;
+  font-size: 15px;
 }
 .legend .pct { color: var(--muted); font-size: 13px; }
 .dot {
@@ -166,7 +166,7 @@ h3 { font-size: 17px; margin: 0; }
   border-bottom: 2px solid var(--line);
 }
 .bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
-.bar-value { font-size: 12px; font-weight: 700; margin-bottom: 6px; white-space: nowrap; }
+.bar-value { font-size: 13px; font-weight: 700; margin-bottom: 6px; white-space: nowrap; }
 .bar { width: 100%; max-width: 56px; background: var(--green); border-radius: 6px 6px 0 0; }
 .bar-col.current .bar { background: var(--amber); }
 .bar-month { margin-top: 8px; font-size: 13px; font-weight: 600; color: var(--muted); }
@@ -307,6 +307,30 @@ form#tx-form input, form#tx-form select {
   cursor: pointer;
 }
 
+/* --- savings goals summary on the dashboard --- */
+.goals-band { margin-bottom: 16px; }
+.goals-link { font-size: 14px; margin-left: 10px; white-space: nowrap; }
+.goals-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-top: 14px;
+}
+.goal-mini-name { display: block; font-size: 15px; }
+.goal-mini-amounts { display: block; font-size: 14px; color: var(--muted); margin-top: 2px; font-variant-numeric: tabular-nums; }
+.goal-mini .meter { margin-top: 8px; }
+.goal-mini button {
+  margin-top: 10px;
+  background: var(--green-soft);
+  color: var(--green);
+  border: 1px solid #cfe0d4;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
 /* --- bills & tips --- */
 .tips { margin: 0; padding-left: 20px; }
 .tips li { margin-bottom: 10px; }
@@ -336,6 +360,7 @@ footer.site {
   .grid-2 { grid-template-columns: 1fr; }
   .budget-grid { grid-template-columns: 1fr; }
   .goal-grid { grid-template-columns: 1fr; }
+  .goals-strip { grid-template-columns: 1fr; }
   form#tx-form { grid-template-columns: 1fr; }
   header.site .wrap { gap: 10px; padding-left: 16px; padding-right: 16px; }
   nav { margin-left: 0; flex-wrap: nowrap; gap: 2px; }

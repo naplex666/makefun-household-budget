@@ -9,10 +9,8 @@ OUT = "/home/hatch/workspace/makefun-household-budget/screenshots"
 SHOTS = [
     ("1-dashboard.jpg", "#/", 1280, 1000, 0),
     ("2-transactions.jpg", "#/transactions", 1280, 800, 0),
-    ("3-goals.jpg", "#/goals", 1280, 800, 0),
-    ("4-phone.jpg", "#/", 390, 844, 0),
-    ("5-budgets.jpg", "#/budgets", 1280, 1000, 0),
-    ("6-bills.jpg", "#/bills", 1280, 1000, 0),
+    ("5-budgets.jpg", "#/budgets", 1280, 800, 0),
+    ("6-bills.jpg", "#/bills", 1280, 800, 0),
 ]
 
 
